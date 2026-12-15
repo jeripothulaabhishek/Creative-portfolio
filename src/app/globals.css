@@ -50,6 +50,11 @@
     background-color: #FFB800;
     color: #111111;
   }
+
+  :focus-visible {
+    outline: 2px solid #FFB800;
+    outline-offset: 2px;
+  }
 }
 
 /* Hide default cursor on devices with mouse fine pointer */

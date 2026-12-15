@@ -370,13 +370,22 @@ export default function ContactFooter() {
             <span>© 2026 ABHISHEK GOUD. ALL RIGHTS RESERVED.</span>
           </div>
 
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-2 font-mono-meta text-xs font-bold text-[#111111] hover:text-[#FFB800] transition-colors"
-          >
-            <span>BACK TO TOP</span>
-            <ArrowUp className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-5">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("replay-portfolio-intro"))}
+              className="font-mono-meta text-xs font-bold text-[#707070] hover:text-[#111111] transition-colors uppercase"
+            >
+              REPLAY INTRO
+            </button>
+            <button
+              onClick={scrollToTop}
+              className="flex items-center gap-2 font-mono-meta text-xs font-bold text-[#111111] hover:text-[#FFB800] transition-colors"
+            >
+              <span>BACK TO TOP</span>
+              <ArrowUp className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
       </div>

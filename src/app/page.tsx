@@ -1,19 +1,20 @@
 import Navbar from "@/components/navigation/Navbar";
+import IntroGate from "@/components/portfolio/IntroGate";
 import Hero from "@/components/portfolio/Hero";
 import ToolsSection from "@/components/portfolio/ToolsSection";
 import WhatICreate from "@/components/portfolio/WhatICreate";
 import AboutIntro from "@/components/portfolio/AboutIntro";
 import SelectedWork from "@/components/portfolio/SelectedWork";
 import WebShowcase from "@/components/portfolio/WebShowcase";
-import MenuBookSection from "@/components/portfolio/MenuBookSection";
 import VisualArchive from "@/components/ui/3d-folder";
-import VidharaCaseStudy from "@/components/portfolio/VidharaCaseStudy";
-import CaseStudies from "@/components/portfolio/CaseStudies";
 import ContactFooter from "@/components/portfolio/ContactFooter";
 
 export default function Home() {
   return (
     <main className="relative min-h-screen bg-[#F7F7F3] text-[#111111] selection:bg-[#FFB800] selection:text-[#111111]">
+      {/* INTRO / 3D PERSPECTIVE TUNNEL */}
+      <IntroGate />
+
       {/* 00 / FLOATING EDITORIAL NAVBAR */}
       <Navbar />
 
@@ -35,19 +36,10 @@ export default function Home() {
       {/* 06 / WEBSITES & DIGITAL EXPERIENCES SHOWCASE */}
       <WebShowcase />
 
-      {/* 07 / SWAPNA CATERING INTERACTIVE MENU BOOK */}
-      <MenuBookSection />
-
-      {/* 08 / VIDHARA SOCIAL MEDIA CREATIVE CAMPAIGN CASE STUDY */}
-      <VidharaCaseStudy />
-
-      {/* 09 / 3D MANUFACTURED VISUAL ARCHIVE */}
+      {/* 07 / 3D MANUFACTURED VISUAL ARCHIVE */}
       <VisualArchive />
 
-      {/* 10 / FLAGSHIP TEDX CASE STUDY */}
-      <CaseStudies />
-
-      {/* 11 / CONTACT & MINIMAL FOOTER */}
+      {/* 08 / CONTACT & MINIMAL FOOTER */}
       <ContactFooter />
     </main>
   );

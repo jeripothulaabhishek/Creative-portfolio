@@ -25,7 +25,7 @@ const SERVICES = [
     accent: "from-[#00D2FF]/20 via-transparent to-transparent",
     badgeColor: "bg-[#00D2FF]/10 border-[#00D2FF]/30 text-[#00D2FF]",
     icon: Code,
-    href: "#websites",
+    href: "#web-showcase",
   },
   {
     num: "03",
@@ -36,7 +36,7 @@ const SERVICES = [
     accent: "from-[#FF6B35]/20 via-transparent to-transparent",
     badgeColor: "bg-[#FF6B35]/10 border-[#FF6B35]/30 text-[#FF6B35]",
     icon: Layers,
-    href: "#social",
+    href: "#work",
   },
   {
     num: "04",
@@ -53,96 +53,85 @@ const SERVICES = [
 
 export default function WhatICreate() {
   return (
-    <section id="services" className="relative py-28 bg-[#F7F7F3] bg-swiss-grid border-b border-[#E5E5E0] overflow-hidden">
-      {/* AMBIENT BACKGROUND LIGHTING */}
-      <div className="absolute top-1/2 right-10 w-[500px] h-[500px] bg-[#FFB800]/10 rounded-full blur-[140px] pointer-events-none -z-10" />
-
+    <section id="services" className="relative py-14 bg-[#F7F7F3] bg-swiss-grid border-b border-[#E5E5E0] overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
 
-        {/* SECTION HEADER */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        {/* COMPACT SECTION HEADER */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E5E0] shadow-xs mb-4"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E5E5E0] shadow-xs mb-3"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#FFB800]" />
-              <span className="font-mono-meta text-xs font-semibold text-[#111111] tracking-widest uppercase">
-                03 / WHAT I CREATE & DISCIPLINES
+              <span className="font-mono-meta text-[11px] font-semibold text-[#111111] tracking-widest uppercase">
+                03 / WHAT I CREATE
               </span>
             </motion.div>
 
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#111111] uppercase tracking-tight"
+              transition={{ delay: 0.05 }}
+              className="font-display text-3xl sm:text-4xl font-extrabold text-[#111111] uppercase tracking-tight"
             >
               WHAT I CREATE.
             </motion.h2>
           </div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-base sm:text-lg text-[#707070] font-normal leading-relaxed max-w-xl self-start md:self-auto"
+            transition={{ delay: 0.1 }}
+            className="text-sm sm:text-base text-[#707070] font-normal leading-relaxed max-w-md self-start md:self-auto"
           >
-            Core creative disciplines tailored to elevate brands, build digital products, and capture audience attention.
+            Core creative disciplines tailored to elevate brands, build digital products, and capture attention.
           </motion.p>
         </div>
 
-        {/* 4 EDITORIAL CAPABILITY CARDS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* 4 COMPACT EDITORIAL CAPABILITY CARDS IN ONE ROW */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {SERVICES.map((service, idx) => {
             const Icon = service.icon;
             return (
               <motion.div
                 key={service.num}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -8 }}
-                className="bg-white border border-[#E5E5E0] rounded-3xl p-8 sm:p-10 shadow-card hover:shadow-2xl hover:border-[#FFB800]/60 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between"
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                whileHover={{ y: -4 }}
+                className="bg-white border border-[#E5E5E0] rounded-2xl p-5 sm:p-6 shadow-card hover:shadow-lift hover:border-[#FFB800]/60 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between"
               >
-                {/* AMBIENT GRADIENT SHINETHROUGH */}
                 <div className={`absolute inset-0 bg-gradient-to-br ${service.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
 
                 <div>
-                  {/* CARD TOP ROW: OVERSIZED NUMBER & ICON */}
-                  <div className="flex justify-between items-start mb-8 z-10 relative">
-                    <span className="font-display text-5xl sm:text-6xl font-black text-[#111111]/15 group-hover:text-[#FFB800] transition-colors">
+                  <div className="flex justify-between items-center mb-4 z-10 relative">
+                    <span className="font-display text-3xl font-black text-[#111111]/15 group-hover:text-[#FFB800] transition-colors">
                       {service.num}
                     </span>
-                    <div className="w-12 h-12 rounded-2xl bg-[#F7F7F3] border border-[#E5E5E0] flex items-center justify-center text-[#111111] group-hover:bg-[#111111] group-hover:text-[#FFB800] transition-all duration-300 shadow-xs">
-                      <Icon className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-xl bg-[#F7F7F3] border border-[#E5E5E0] flex items-center justify-center text-[#111111] group-hover:bg-[#111111] group-hover:text-[#FFB800] transition-all duration-300">
+                      <Icon className="w-4 h-4" />
                     </div>
                   </div>
 
-                  {/* TITLE & SUBTITLE */}
-                  <span className="font-mono-meta text-[11px] font-bold text-[#707070] tracking-widest uppercase block mb-1">
-                    {service.subtitle}
-                  </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111111] uppercase tracking-tight mb-4 group-hover:text-[#111111]">
+                  <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#111111] uppercase tracking-tight mb-2">
                     {service.title}
                   </h3>
 
-                  {/* DESCRIPTION */}
-                  <p className="text-[#707070] text-sm leading-relaxed mb-8">
+                  <p className="text-[#707070] text-xs sm:text-sm leading-relaxed mb-4 line-clamp-3">
                     {service.desc}
                   </p>
 
-                  {/* DELIVERABLE TAG PILLS */}
-                  <div className="flex flex-wrap gap-2 mb-8">
-                    {service.deliverables.map((item) => (
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {service.deliverables.slice(0, 3).map((item) => (
                       <span
                         key={item}
-                        className="px-3 py-1 rounded-full bg-[#F7F7F3] border border-[#E5E5E0] font-mono-meta text-[11px] font-semibold text-[#111111] shadow-2xs group-hover:border-[#111111]/20 transition-colors"
+                        className="px-2.5 py-0.5 rounded-full bg-[#F7F7F3] border border-[#E5E5E0] font-mono-meta text-[10px] font-semibold text-[#111111]"
                       >
                         {item}
                       </span>
@@ -150,16 +139,15 @@ export default function WhatICreate() {
                   </div>
                 </div>
 
-                {/* CARD FOOTER LINK */}
-                <div className="pt-6 border-t border-[#E5E5E0] flex justify-between items-center z-10 relative">
-                  <span className="font-mono-meta text-xs font-bold text-[#111111] uppercase tracking-wider">
-                    EXPLORE PROJECTS
+                <div className="pt-3.5 border-t border-[#E5E5E0] flex justify-between items-center z-10 relative">
+                  <span className="font-mono-meta text-[11px] font-bold text-[#111111] uppercase tracking-wider">
+                    EXPLORE
                   </span>
                   <Link
                     href={service.href}
-                    className="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:bg-[#FFB800] group-hover:text-[#111111] transition-all duration-300 shadow-xs"
+                    className="w-8 h-8 rounded-full bg-[#111111] text-white flex items-center justify-center group-hover:bg-[#FFB800] group-hover:text-[#111111] transition-all duration-300"
                   >
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </motion.div>

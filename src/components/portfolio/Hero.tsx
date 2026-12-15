@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import Sparkle3D from "@/components/ui/Sparkle3D";
 
@@ -21,6 +22,42 @@ const MARQUEE_ITEMS = [
   "UI/UX DESIGN",
   "TEDx BRANDING",
 ];
+
+function CountUpMetric({
+  target,
+  suffix = "",
+  duration = 1.4,
+}: {
+  target: number;
+  suffix?: string;
+  duration?: number;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const reduceMotion = useReducedMotion();
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return;
+    if (reduceMotion) {
+      setValue(target);
+      return;
+    }
+    const controls = animate(0, target, {
+      duration,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => setValue(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [isInView, target, duration, reduceMotion]);
+
+  return (
+    <span ref={ref} className="font-display text-2xl sm:text-3xl font-extrabold text-[#111111] tabular-nums">
+      {value}
+      {suffix}
+    </span>
+  );
+}
 
 export default function Hero() {
   return (
@@ -138,23 +175,42 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="pt-6 border-t border-[#E5E5E0] w-full grid grid-cols-2 sm:grid-cols-4 gap-6"
+              className="pt-6 border-t border-[#E5E5E0] w-full space-y-5"
             >
-              <div>
-                <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#111111]">20+</span>
-                <span className="block font-mono-meta text-[11px] text-[#707070] uppercase tracking-wider font-medium mt-0.5">Projects Completed</span>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+                <div>
+                  <CountUpMetric target={10} suffix="+" />
+                  <span className="block font-mono-meta text-[11px] text-[#707070] uppercase tracking-wider font-medium mt-0.5">Brands & Businesses</span>
+                </div>
+                <div>
+                  <CountUpMetric target={2} suffix="+ Yrs" />
+                  <span className="block font-mono-meta text-[11px] text-[#707070] uppercase tracking-wider font-medium mt-0.5">Freelance Experience</span>
+                </div>
+                <div>
+                  <CountUpMetric target={3} suffix=" Mos" />
+                  <span className="block font-mono-meta text-[11px] text-[#707070] uppercase tracking-wider font-medium mt-0.5">Agency Internship</span>
+                </div>
+                <div>
+                  <CountUpMetric target={20} suffix="+" />
+                  <span className="block font-mono-meta text-[11px] text-[#707070] uppercase tracking-wider font-medium mt-0.5">Projects Delivered</span>
+                </div>
               </div>
-              <div>
-                <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#111111]">8+</span>
-                <span className="block font-mono-meta text-[11px] text-[#707070] uppercase tracking-wider font-medium mt-0.5">Happy Clients</span>
-              </div>
-              <div>
-                <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#111111]">2+</span>
-                <span className="block font-mono-meta text-[11px] text-[#707070] uppercase tracking-wider font-medium mt-0.5">Years Experience</span>
-              </div>
-              <div>
-                <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#111111]">∞</span>
-                <span className="block font-mono-meta text-[11px] text-[#707070] uppercase tracking-wider font-medium mt-0.5">Ideas to Build</span>
+
+              {/* INTERNSHIP EXPERIENCE HIGHLIGHT */}
+              <div className="bg-white border border-[#E5E5E0] rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="px-2 py-0.5 rounded-md bg-[#FFB800] text-[#111111] font-mono-meta text-[10px] font-bold uppercase tracking-wider">
+                      3 MONTHS INTERNSHIP
+                    </span>
+                    <span className="font-mono-meta text-[10px] text-[#707070] uppercase tracking-wider">
+                      September 2026 – December 2027 | Hyderabad
+                    </span>
+                  </div>
+                  <p className="font-display text-sm font-bold text-[#111111]">
+                    Creative Design Intern — Brilliant Brains AI Digital Marketing Pvt. Ltd.
+                  </p>
+                </div>
               </div>
             </motion.div>
 
@@ -182,8 +238,7 @@ export default function Hero() {
       >
         <span className="font-mono-meta text-[10px] font-bold text-[#707070] tracking-widest uppercase rotate-90 origin-right translate-x-4">
           SCROLL
-        </span>IDEAS INTO
-        EXPERIENCES..
+        </span>
         <div className="w-5 h-9 rounded-full border-2 border-[#111111]/30 p-1 flex justify-center mt-6">
           <motion.div
             animate={{ y: [0, 12, 0] }}

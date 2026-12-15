@@ -6,6 +6,8 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Folder, X, ArrowUpRight, Layers, Eye, Maximize2, Film } from "lucide-react";
 import { PORTFOLIO_CATEGORIES, ProjectItem } from "@/data/projects";
+import { ImageGallery, type GalleryItem } from "@/components/ui/image-gallery";
+import { SELECTED_FOLDERS } from "@/data/selectedFolders";
 
 interface ArchiveFolderItem {
   id: string;
@@ -23,9 +25,23 @@ export default function VisualArchive() {
   const [selectedFolder, setSelectedFolder] = useState<ArchiveFolderItem | null>(null);
   const [activePosterLightbox, setActivePosterLightbox] = useState<ProjectItem | null>(null);
 
-  // Map portfolio data into manufactured 3D archive folders
-  const brandingProjects = PORTFOLIO_CATEGORIES.find((c) => c.id === "branding")?.projects || [];
-  const socialProjects = PORTFOLIO_CATEGORIES.find((c) => c.id === "social")?.projects || [];
+  // Interleave creatives round-robin across all public/projects folders so ALL shows a rich mix
+  const brandFolders = SELECTED_FOLDERS.filter((f) => f.id !== "swapna-catering");
+  const maxLen = Math.max(...brandFolders.map((f) => f.items.length));
+  const brandingSocialGalleryItems: GalleryItem[] = [];
+  for (let i = 0; i < maxLen; i++) {
+    for (const folder of brandFolders) {
+      const item = folder.items[i];
+      if (item) {
+        brandingSocialGalleryItems.push({
+          ...item,
+          id: `archive-${folder.id}-${item.id}`,
+          category: folder.title,
+        });
+      }
+    }
+  }
+  const brandingSocialCategories = brandFolders.map((f) => f.title);
 
   const FOLDERS: ArchiveFolderItem[] = [
     {
@@ -53,13 +69,13 @@ export default function VisualArchive() {
     {
       id: "branding-social",
       name: "BRANDING & SOCIAL CAMPAIGN",
-      category: "RISE MEDIA & VIDHARA CREATIVES",
+      category: "ALL BRAND & AGENCY CREATIVES",
       year: "2026",
-      count: brandingProjects.length + socialProjects.length + 6,
+      count: brandingSocialGalleryItems.length,
       color: "bg-white text-[#111111] border-[#E5E5E0]",
       tabColor: "bg-[#19C8D8] text-white",
       badge: "CAMPAIGNS",
-      projects: [...brandingProjects, ...socialProjects],
+      projects: [],
     },
     {
       id: "web",
@@ -218,6 +234,16 @@ export default function VisualArchive() {
                 </div>
 
                 {/* ADAPTIVE POSTER / PROJECT GRID WITH NATURAL ASPECT RATIO */}
+                {selectedFolder.id === "branding-social" ? (
+                  <ImageGallery
+                    items={brandingSocialGalleryItems}
+                    categories={brandingSocialCategories}
+                    layout="masonry"
+                    columns={3}
+                    minColumnWidth={190}
+                    label="Branding and Social Campaign Gallery"
+                  />
+                ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {selectedFolder.projects.map((project) => {
                     const isWebProject = selectedFolder.id === "web" || Boolean(project.externalUrl);
@@ -309,6 +335,7 @@ export default function VisualArchive() {
                     );
                   })}
                 </div>
+                )}
               </motion.div>
             </motion.div>
           )}

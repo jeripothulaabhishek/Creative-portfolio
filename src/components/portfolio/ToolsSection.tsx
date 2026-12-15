@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -22,7 +22,8 @@ export interface SkillItem {
   group: "DESIGN" | "DEV" | "MOTION";
   desc: string;
   details: string;
-  proficiency: number;
+  proficiency?: number;
+  highlighted?: boolean;
   experience: string;
   keyProjects: string[];
   iconUrl: string;
@@ -34,16 +35,35 @@ export interface SkillItem {
 
 const SKILLS: SkillItem[] = [
   {
+    id: "canva",
+    name: "Canva",
+    category: "GRAPHIC & SOCIAL DESIGN",
+    group: "DESIGN",
+    desc: "High-speed social collateral, brand kits, pitch decks & campaign creatives.",
+    details:
+      "Primary graphic design workflow for rapid brand kit maintenance, ad creatives, social carousels, and high-velocity campaign output.",
+    proficiency: 90,
+    highlighted: true,
+    experience: "2+ Yrs",
+    keyProjects: ["Vidhara Agency Creatives", "Pavan Sai Gold", "TEDx Social Carousels"],
+    iconUrl: "/tools/canva-3d.png",
+    accentBg: "bg-[#00C4CC]/10",
+    accentBorder: "border-[#00C4CC]/30",
+    accentText: "text-[#00C4CC]",
+    barGradient: "from-[#00C4CC] to-[#7D2AE8]",
+  },
+  {
     id: "figma",
     name: "Figma",
     category: "UI / UX & DESIGN SYSTEMS",
     group: "DESIGN",
-    desc: "Design system architecture, wireframing & interactive prototypes.",
+    desc: "Design system architecture, wireframing & interactive UI prototypes.",
     details:
-      "Mastery over design tokens, auto-layout 5.0, component variants, and interactive prototype flows for web & mobile applications.",
-    proficiency: 90,
+      "Structured auto-layout frames, component variants, and interactive UI/UX prototypes for web & mobile applications.",
+    proficiency: 50,
+    highlighted: true,
     experience: "2+ Yrs",
-    keyProjects: ["TEDx ACE 2026 Site", "Rise Creative Identity", "Vidhara Social Kit"],
+    keyProjects: ["Fishers Vault", "TEDx ACE 2026 Site", "Vidhara Social Kit"],
     iconUrl: "/tools/figma-3d.png",
     accentBg: "bg-[#FFB800]/10",
     accentBorder: "border-[#FFB800]/30",
@@ -51,38 +71,38 @@ const SKILLS: SkillItem[] = [
     barGradient: "from-[#FFB800] to-[#FF6B35]",
   },
   {
+    id: "ai-design",
+    name: "AI Design",
+    category: "GENERATIVE VISUALS & CONCEPTS",
+    group: "DESIGN",
+    desc: "AI-assisted art direction, concept synthesis & creative campaign visuals.",
+    details:
+      "Leveraging generative AI workflows for rapid visual exploration, custom brand imagery, moodboards, and high-impact campaign concepts.",
+    highlighted: true,
+    experience: "1+ Yr",
+    keyProjects: ["Brilliant Brand Work", "Vidhara Agency Creatives", "Concept Key Visuals"],
+    iconUrl: "/tools/midjourney-3d.png",
+    accentBg: "bg-[#FF6B35]/10",
+    accentBorder: "border-[#FF6B35]/30",
+    accentText: "text-[#FF6B35]",
+    barGradient: "from-[#FF6B35] to-[#FFB800]",
+  },
+  {
     id: "photoshop",
-    name: "Photoshop",
+    name: "Adobe Photoshop",
     category: "RASTER & PHOTO ART",
     group: "DESIGN",
-    desc: "High-end photo manipulation, retouching & digital poster composition.",
+    desc: "Photo manipulation, retouching & digital poster composition.",
     details:
-      "Advanced frequency separation, complex masking, color grading, and hyper-realistic visual synthesis for marketing campaigns.",
-    proficiency: 90,
+      "Layer compositing, masking, color grading, and poster retouching for print and digital campaigns.",
+    proficiency: 40,
     experience: "2+ Yrs",
-    keyProjects: ["TEDx Speaker Key Visuals", "Vidhara Campaign Creatives", "Rise Creative Posters"],
+    keyProjects: ["TEDx Speaker Key Visuals", "Filmy Posters", "Campaign Retouching"],
     iconUrl: "/tools/photoshop-3d.png",
     accentBg: "bg-[#31A8FF]/10",
     accentBorder: "border-[#31A8FF]/30",
     accentText: "text-[#31A8FF]",
     barGradient: "from-[#31A8FF] to-[#0066FF]",
-  },
-  {
-    id: "canva",
-    name: "Canva",
-    category: "RAPID SOCIAL ASSETS",
-    group: "DESIGN",
-    desc: "High-speed social collateral, pitch decks & template distributions.",
-    details:
-      "Streamlined brand kit maintenance, team templates, and high-velocity social media output.",
-    proficiency: 90,
-    experience: "2+ Yrs",
-    keyProjects: ["Swapna Catering Content", "TEDx Social Carousels"],
-    iconUrl: "/tools/canva-3d.png",
-    accentBg: "bg-[#00C4CC]/10",
-    accentBorder: "border-[#00C4CC]/30",
-    accentText: "text-[#00C4CC]",
-    barGradient: "from-[#00C4CC] to-[#7D2AE8]",
   },
   {
     id: "branding",
@@ -92,9 +112,8 @@ const SKILLS: SkillItem[] = [
     desc: "Complete visual identity creation, logo systems & brand guidelines.",
     details:
       "Positioning strategy, color theory architecture, brand tone of voice, and multi-channel asset handoff kits.",
-    proficiency: 90,
     experience: "2+ Yrs",
-    keyProjects: ["Swapna Catering", "Rise Creative", "TEDx ACE 2026"],
+    keyProjects: ["Pavan Sai Gold", "Brilliant Brand Work", "TEDx ACE 2026"],
     iconUrl: "/tools/palette-3d.jpg",
     accentBg: "bg-[#FFB800]/10",
     accentBorder: "border-[#FFB800]/30",
@@ -109,9 +128,8 @@ const SKILLS: SkillItem[] = [
     desc: "Dynamic short-form video editing, auto-captioning & viral reel pacing.",
     details:
       "Keyframe animation, kinetic text overlays, speed ramping, audio sync, and high-engagement short-form video content creation for Instagram Reels & Shorts.",
-    proficiency: 90,
     experience: "2+ Yrs",
-    keyProjects: ["TEDx ACE Promo Reels", "Rise Creative Campaign Shorts"],
+    keyProjects: ["TEDx ACE Promo Reels", "Brand Campaign Shorts"],
     iconUrl: "/tools/capcut-3d.jpg",
     accentBg: "bg-[#111111]/10",
     accentBorder: "border-[#111111]/30",
@@ -126,7 +144,6 @@ const SKILLS: SkillItem[] = [
     desc: "Accessible HTML5 markup, microdata & SEO structural hierarchy.",
     details:
       "WCAG 2.1 compliance, WAI-ARIA roles, schema.org structured data, and document outline architecture.",
-    proficiency: 90,
     experience: "2+ Yrs",
     keyProjects: ["Portfolio Web Application", "Client Web Experiences"],
     iconUrl: "/tools/vscode-3d.png",
@@ -143,7 +160,6 @@ const SKILLS: SkillItem[] = [
     desc: "Custom CSS properties, glassmorphism, flexbox & grid design systems.",
     details:
       "CSS custom properties, keyframes, responsive layouts, and Tailwind CSS utility architectures.",
-    proficiency: 90,
     experience: "2+ Yrs",
     keyProjects: ["Portfolio Design Tokens", "Interactive Custom Components"],
     iconUrl: "/tools/vscode-3d.png",
@@ -160,7 +176,6 @@ const SKILLS: SkillItem[] = [
     desc: "DOM animation loops, async data fetching & state management.",
     details:
       "ES6+ syntax, custom event dispatchers, IntersectionObservers, and smooth math interpolation.",
-    proficiency: 90,
     experience: "2+ Yrs",
     keyProjects: ["Dynamic Carousel Engines", "3D Interactive Components"],
     iconUrl: "/tools/vscode-3d.png",
@@ -177,7 +192,6 @@ const SKILLS: SkillItem[] = [
     desc: "Reusable component libraries, custom hooks & reactive UI state.",
     details:
       "Virtual DOM optimizations, useMemo/useCallback memoization, Context API, and Framer Motion integration.",
-    proficiency: 90,
     experience: "2+ Yrs",
     keyProjects: ["Portfolio Web Application", "Client Dashboards"],
     iconUrl: "/tools/react-next-3d.png",
@@ -194,7 +208,6 @@ const SKILLS: SkillItem[] = [
     desc: "App Router SSR, static site generation & API route handlers.",
     details:
       "Server Components, dynamic metadata generation, image optimization, dynamic imports, and Vercel edge deployment.",
-    proficiency: 90,
     experience: "2+ Yrs",
     keyProjects: ["Graphic Design Portfolio", "Swapna Catering Interactive Menu Book"],
     iconUrl: "/tools/react-next-3d.png",
@@ -211,7 +224,6 @@ const SKILLS: SkillItem[] = [
     desc: "Strict type definitions, generics & automated interface validation.",
     details:
       "Strict null checks, complex union generics, discriminated unions, and compile-time error elimination.",
-    proficiency: 88,
     experience: "2+ Yrs",
     keyProjects: ["Portfolio Data Models", "Dynamic Project Routing"],
     iconUrl: "/tools/vscode-3d.png",
@@ -223,20 +235,25 @@ const SKILLS: SkillItem[] = [
 ];
 
 const STACK_FILTERS = [
-  { id: "ALL", label: "ALL 11 SKILLS", count: 11, icon: Sparkle },
-  { id: "DESIGN", label: "UI & BRAND DESIGN", count: 4, icon: Palette },
+  { id: "DESIGN", label: "UI & BRAND DESIGN", count: 5, icon: Palette },
   { id: "DEV", label: "FRONTEND & WEB DEV", count: 6, icon: Code2 },
   { id: "MOTION", label: "CONTENT & REELS", count: 1, icon: PlayCircle },
 ];
 
 export default function ToolsSection() {
-  const [activeTab, setActiveTab] = useState("ALL");
+  const [activeTab, setActiveTab] = useState("DESIGN");
   const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
 
-  const filteredSkills = SKILLS.filter((s) => {
-    if (activeTab === "ALL") return true;
-    return s.group === activeTab;
-  });
+  useEffect(() => {
+    if (!selectedSkill) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedSkill(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedSkill]);
+
+  const filteredSkills = SKILLS.filter((s) => s.group === activeTab);
 
   return (
     <section
@@ -279,7 +296,7 @@ export default function ToolsSection() {
               transition={{ delay: 0.2 }}
               className="text-base sm:text-lg text-[#707070] font-normal leading-relaxed max-w-xl mt-3"
             >
-              11 core design & web development tools engineered for visual identity, digital graphics, and responsive web products.
+              12 core design & web development tools engineered for visual identity, digital graphics, and responsive web products.
             </motion.p>
           </div>
 
@@ -351,14 +368,26 @@ export default function ToolsSection() {
                 }}
                 onClick={() => setSelectedSkill(skill)}
                 data-cursor="pointer"
-                className="bg-white border border-[#E5E5E0] rounded-3xl p-6 shadow-card hover:shadow-xl hover:border-[#111111] transition-all duration-300 group flex flex-col justify-between cursor-pointer relative overflow-hidden"
+                className={`bg-white rounded-3xl p-6 shadow-card hover:shadow-xl hover:border-[#111111] transition-all duration-300 group flex flex-col justify-between cursor-pointer relative overflow-hidden ${
+                  skill.highlighted
+                    ? "border-2 border-[#FFB800] ring-2 ring-[#FFB800]/15"
+                    : "border border-[#E5E5E0]"
+                }`}
               >
                 <div>
                   {/* TOP HEADER ROW: CATEGORY + 3D APP ICON */}
                   <div className="flex justify-between items-start mb-5 gap-2">
-                    <span className="font-mono-meta text-[10px] font-bold text-[#FFB800] bg-[#FFB800]/10 border border-[#FFB800]/30 px-2.5 py-1 rounded-full uppercase tracking-wider truncate max-w-[70%]">
-                      {skill.category}
-                    </span>
+                    <div className="flex flex-col items-start gap-1.5 max-w-[70%]">
+                      {skill.highlighted && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#111111] text-[#FFB800] font-mono-meta text-[9px] font-bold uppercase tracking-widest">
+                          <Sparkles className="w-2.5 h-2.5" />
+                          CORE FOCUS
+                        </span>
+                      )}
+                      <span className="font-mono-meta text-[10px] font-bold text-[#FFB800] bg-[#FFB800]/10 border border-[#FFB800]/30 px-2.5 py-1 rounded-full uppercase tracking-wider truncate max-w-full">
+                        {skill.category}
+                      </span>
+                    </div>
 
                     <div
                       className={`w-13 h-13 shrink-0 rounded-2xl p-1.5 flex items-center justify-center border shadow-xs transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 ${skill.accentBg} ${skill.accentBorder}`}
@@ -388,17 +417,23 @@ export default function ToolsSection() {
                 <div className="pt-4 border-t border-[#E5E5E0] flex flex-col gap-2">
                   <div className="flex justify-between items-center text-[11px] font-mono-meta whitespace-nowrap">
                     <span className="font-bold text-[#707070] uppercase">EXP: {skill.experience}</span>
-                    <span className="font-extrabold text-[#111111]">{skill.proficiency}% PROFICIENT</span>
+                    {skill.proficiency !== undefined ? (
+                      <span className="font-extrabold text-[#111111]">{skill.proficiency}% PROFICIENT</span>
+                    ) : (
+                      <span className="font-bold text-[#707070] uppercase">WORKFLOW TOOL</span>
+                    )}
                   </div>
-                  <div className="w-full h-1.5 bg-[#F7F7F3] border border-[#E5E5E0] rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.proficiency}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1, ease: "easeOut" }}
-                      className={`h-full rounded-full bg-gradient-to-r ${skill.barGradient}`}
-                    />
-                  </div>
+                  {skill.proficiency !== undefined && (
+                    <div className="w-full h-1.5 bg-[#F7F7F3] border border-[#E5E5E0] rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${skill.proficiency}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, ease: "easeOut" }}
+                        className={`h-full rounded-full bg-gradient-to-r ${skill.barGradient}`}
+                      />
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}
@@ -409,8 +444,12 @@ export default function ToolsSection() {
       {/* SKILL INSIGHT MODAL */}
       <AnimatePresence>
         {selectedSkill && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#111111]/80 backdrop-blur-md">
+          <div
+            onClick={() => setSelectedSkill(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#111111]/80 backdrop-blur-md"
+          >
             <motion.div
+              onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -445,7 +484,10 @@ export default function ToolsSection() {
                     {selectedSkill.name}
                   </h3>
                   <span className="font-mono-meta text-xs text-[#707070]">
-                    Experience: {selectedSkill.experience} • {selectedSkill.proficiency}% Proficient
+                    Experience: {selectedSkill.experience}
+                    {selectedSkill.proficiency !== undefined
+                      ? ` • ${selectedSkill.proficiency}% Proficient`
+                      : ""}
                   </span>
                 </div>
               </div>

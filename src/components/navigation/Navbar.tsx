@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "ABOUT", href: "#about" },
@@ -22,30 +22,47 @@ export default function Navbar() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = 0;
+    const updateScroll = () => {
+      rafId = 0;
       setScrolled(window.scrollY > 40);
-
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
       if (totalScroll > 0) {
         setScrollProgress((window.scrollY / totalScroll) * 100);
       }
+    };
 
-      // Simple active section detection
-      const sections = NAV_LINKS.map((link) => link.href.substring(1));
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 200) {
-            setActiveSection(section);
-            break;
-          }
-        }
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateScroll);
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    updateScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    const sectionIds = NAV_LINKS.map((link) => link.href.substring(1));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -196,6 +213,23 @@ export default function Navbar() {
               </Link>
             </div>
           </motion.div>
+        )}
+      </AnimatePresence>
+      {/* FLOATING BACK-TO-TOP PILL */}
+      <AnimatePresence>
+        {scrollProgress > 12 && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 12, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.9 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Back to top"
+            className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-white/95 backdrop-blur-md border border-[#E5E5E0] shadow-md text-[#111111] hover:bg-[#FFB800] hover:border-[#111111] flex items-center justify-center transition-colors"
+          >
+            <ArrowUp className="w-4 h-4" />
+          </motion.button>
         )}
       </AnimatePresence>
     </>
