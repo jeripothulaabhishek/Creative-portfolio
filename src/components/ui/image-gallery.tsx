@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import Image from "next/image";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -126,7 +127,17 @@ function distribute(items: GalleryItem[], lanes: number) {
   return out;
 }
 
-function Media({ item, className }: { item: GalleryItem; className?: string }) {
+function Media({
+  item,
+  className,
+  sizes = "(max-width: 640px) 50vw, 340px",
+  quality = 78,
+}: {
+  item: GalleryItem;
+  className?: string;
+  sizes?: string;
+  quality?: number;
+}) {
   if (item.content) {
     return (
       <span className={cn("block h-full w-full", className)}>
@@ -136,14 +147,17 @@ function Media({ item, className }: { item: GalleryItem; className?: string }) {
   }
   if (item.src) {
     return (
-      <img
-        src={item.src}
-        alt={item.alt ?? item.title}
-        loading="lazy"
-        decoding="async"
-        draggable={false}
-        className={cn("block h-full w-full object-cover", className)}
-      />
+      <span className="relative block h-full w-full">
+        <Image
+          src={item.src}
+          alt={item.alt ?? item.title}
+          fill
+          sizes={sizes}
+          quality={quality}
+          draggable={false}
+          className={cn("object-cover", className)}
+        />
+      </span>
     );
   }
   return <span className={cn("block h-full w-full bg-muted", className)} />;
@@ -595,6 +609,8 @@ function LightboxSurface({
               >
                 <Media
                   item={item}
+                  sizes="(max-width: 768px) 92vw, 900px"
+                  quality={88}
                   className="pointer-events-none select-none"
                 />
               </motion.div>

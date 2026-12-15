@@ -28,9 +28,20 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/(projects|filimy-designs|tedx-ace-2026|catering-menu|tools|websites)/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
     ];
   },
   images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000,
     remotePatterns: [
       {
         protocol: "https",

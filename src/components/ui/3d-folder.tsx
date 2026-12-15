@@ -382,9 +382,8 @@ export default function VisualArchive() {
                   src={activePosterLightbox.image}
                   alt={activePosterLightbox.title}
                   fill
-                  quality={100}
-                  unoptimized
-                  sizes="100vw"
+                  quality={88}
+                  sizes="(max-width: 768px) 95vw, 1024px"
                   className="object-contain filter drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
                 />
               </div>

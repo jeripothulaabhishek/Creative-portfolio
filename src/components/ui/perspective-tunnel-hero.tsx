@@ -9,6 +9,7 @@ import {
   MotionValue,
 } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 export interface TunnelImageItem {
@@ -175,12 +176,15 @@ function TunnelCard({
     >
       {/* Clean rounded editorial portfolio card */}
       <div className="group relative h-full w-full overflow-hidden rounded-3xl bg-white border border-[#111111]/20 shadow-[0_20px_50px_rgba(17,17,17,0.18)] ring-1 ring-black/5 transition-all duration-300 hover:ring-2 hover:ring-[#FFB800] hover:-translate-y-1">
-        <img
+        <Image
           src={card.item.src}
           alt={card.item.title}
-          decoding="async"
+          fill
+          sizes="(max-width: 768px) 180px, 260px"
+          quality={75}
+          priority={card.index < 4}
           draggable={false}
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
         {/* Top-left rounded tag */}
