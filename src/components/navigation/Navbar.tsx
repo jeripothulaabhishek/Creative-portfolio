@@ -3,19 +3,21 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp, ArrowUpRight, Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
-  { label: "ABOUT", href: "#about" },
-  { label: "WORK", href: "#work" },
-  { label: "WEBSITES", href: "#web-showcase" },
-  { label: "ARCHIVE", href: "#archive" },
-  { label: "TOOLS", href: "#tools" },
-  { label: "CONTACT", href: "#contact" },
+  { label: "ABOUT", href: "/#about", sectionId: "about" },
+  { label: "WORK", href: "/#work", sectionId: "work" },
+  { label: "SERVICES", href: "/services", sectionId: "" },
+  { label: "BLOG", href: "/blog", sectionId: "" },
+  { label: "TOOLS", href: "/#tools", sectionId: "tools" },
+  { label: "CONTACT", href: "/#contact", sectionId: "contact" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
@@ -41,7 +43,7 @@ export default function Navbar() {
     updateScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    const sectionIds = NAV_LINKS.map((link) => link.href.substring(1));
+    const sectionIds = NAV_LINKS.map((link) => link.sectionId).filter(Boolean);
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -113,12 +115,16 @@ export default function Navbar() {
             {/* CENTER: DESKTOP NAV LINKS */}
             <div className="hidden md:flex items-center gap-1 bg-[#F7F7F3] p-1 rounded-full border border-[#E5E5E0]">
               {NAV_LINKS.map((link) => {
-                const isActive = activeSection === link.href.substring(1);
+                const isActive = link.sectionId
+                  ? pathname === "/" && activeSection === link.sectionId
+                  : pathname.startsWith(link.href);
                 return (
                   <Link
                     key={link.label}
                     href={link.href}
-                    onClick={() => setActiveSection(link.href.substring(1))}
+                    onClick={() => {
+                      if (link.sectionId) setActiveSection(link.sectionId);
+                    }}
                     className={`relative px-4 py-1.5 rounded-full font-mono-meta text-xs tracking-wider transition-all duration-200 ${
                       isActive
                         ? "text-[#111111] font-semibold"

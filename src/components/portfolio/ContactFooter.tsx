@@ -344,40 +344,87 @@ export default function ContactFooter() {
 
         </div>
 
-        {/* CRAWLABLE PORTFOLIO CASE STUDY DIRECTORY */}
+        {/* CRAWLABLE PORTFOLIO, SERVICES & BLOG DIRECTORY */}
         <nav
-          aria-label="Portfolio Case Studies"
-          className="pt-8 pb-8 border-t border-[#E5E5E0] flex flex-wrap items-center gap-x-4 gap-y-2"
+          aria-label="Portfolio, Services, and Blog Directory"
+          className="pt-8 pb-8 border-t border-[#E5E5E0] space-y-3"
         >
-          <span className="font-mono-meta text-[10px] font-bold text-[#111111] uppercase tracking-widest mr-2">
-            CASE STUDIES:
-          </span>
-          {[
-            { label: "TEDx ACE 2026 Identity", href: "/work/tedx-ace-2026-visual-identity" },
-            { label: "Speaker Posters", href: "/work/tedx-ace-2026-speaker-posters" },
-            { label: "Stage Graphics", href: "/work/tedx-ace-2026-stage-backdrop" },
-            { label: "Badges & Passes", href: "/work/tedx-ace-2026-badge-pass-suite" },
-            { label: "Social Promo Suite", href: "/work/tedx-ace-2026-social-campaign" },
-            { label: "Delegate Handbook", href: "/work/tedx-ace-2026-merch-guidebook" },
-            { label: "Media Archive", href: "/work/tedx-ace-2026-digital-archive" },
-            { label: "Prime Estates Web", href: "/work/mgr-constructions-prime-estates" },
-            { label: "This Is It Café Web", href: "/work/this-is-it-cafe-website" },
-            { label: "Keesari Hospital Web", href: "/work/keesari-hospital-website" },
-            { label: "Aavesham Poster", href: "/work/aavesham-fan-art-poster" },
-            { label: "Kalki 2898 AD", href: "/work/kalki-2898-ad-poster-edition-1" },
-            { label: "Kalki Character", href: "/work/kalki-2898-ad-character-poster" },
-            { label: "Retro Film Art", href: "/work/retro-cinema-poster-artwork" },
-            { label: "F1 Speed Poster", href: "/work/f1-movie-fan-poster" },
-            { label: "1 Nenokkadine", href: "/work/1-nenokkadine-tribute-poster" },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="font-mono-meta text-[11px] text-[#707070] hover:text-[#111111] transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="font-mono-meta text-[10px] font-bold text-[#111111] uppercase tracking-widest mr-2">
+              SERVICES:
+            </span>
+            {[
+              { label: "All Services", href: "/services" },
+              { label: "Brand Identity Design", href: "/services/brand-identity-design" },
+              { label: "Social Media Creatives", href: "/services/social-media-creative-design" },
+              { label: "Advertising Creatives", href: "/services/advertising-creative-design" },
+              { label: "Poster Design", href: "/services/poster-design" },
+              { label: "Web & UI/UX Design", href: "/services/web-design" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="font-mono-meta text-[11px] text-[#707070] hover:text-[#111111] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="font-mono-meta text-[10px] font-bold text-[#111111] uppercase tracking-widest mr-2">
+              JOURNAL:
+            </span>
+            {[
+              { label: "All Articles", href: "/blog" },
+              { label: "Logo Cost Hyderabad", href: "/blog/logo-and-brand-identity-design-cost-hyderabad-2026" },
+              { label: "TEDx ACE 2026 Identity", href: "/blog/behind-the-scenes-tedx-ace-2026-visual-identity" },
+              { label: "Restaurant Websites", href: "/blog/why-restaurants-and-cafes-need-websites-beyond-instagram" },
+              { label: "Healthcare Web UX", href: "/blog/designing-healthcare-websites-creative-case-study" },
+              { label: "AI + Photoshop Posters", href: "/blog/combining-ai-art-direction-and-photoshop-commercial-posters" },
+              { label: "Next.js vs WordPress", href: "/blog/nextjs-vs-wordpress-small-business-websites-india" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="font-mono-meta text-[11px] text-[#707070] hover:text-[#111111] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="font-mono-meta text-[10px] font-bold text-[#111111] uppercase tracking-widest mr-2">
+              CASE STUDIES:
+            </span>
+            {[
+              { label: "TEDx ACE 2026 Identity", href: "/work/tedx-ace-2026-visual-identity" },
+              { label: "Speaker Posters", href: "/work/tedx-ace-2026-speaker-posters" },
+              { label: "Stage Graphics", href: "/work/tedx-ace-2026-stage-backdrop" },
+              { label: "Badges & Passes", href: "/work/tedx-ace-2026-badge-pass-suite" },
+              { label: "Social Promo Suite", href: "/work/tedx-ace-2026-social-campaign" },
+              { label: "Delegate Handbook", href: "/work/tedx-ace-2026-merch-guidebook" },
+              { label: "Media Archive", href: "/work/tedx-ace-2026-digital-archive" },
+              { label: "Prime Estates Web", href: "/work/mgr-constructions-prime-estates" },
+              { label: "This Is It Café Web", href: "/work/this-is-it-cafe-website" },
+              { label: "Keesari Hospital Web", href: "/work/keesari-hospital-website" },
+              { label: "Aavesham Poster", href: "/work/aavesham-fan-art-poster" },
+              { label: "Kalki 2898 AD", href: "/work/kalki-2898-ad-poster-edition-1" },
+              { label: "Kalki Character", href: "/work/kalki-2898-ad-character-poster" },
+              { label: "Retro Film Art", href: "/work/retro-cinema-poster-artwork" },
+              { label: "F1 Speed Poster", href: "/work/f1-movie-fan-poster" },
+              { label: "1 Nenokkadine", href: "/work/1-nenokkadine-tribute-poster" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="font-mono-meta text-[11px] text-[#707070] hover:text-[#111111] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </nav>
 
         {/* MINIMAL FOOTER STRIP */}

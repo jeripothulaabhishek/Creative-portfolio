@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Folder } from "lucide-react";
 import { PORTFOLIO_CATEGORIES, ProjectItem } from "@/data/projects";
+import { SERVICES_DATA } from "@/data/services";
 import { PERSON_NAME, SITE_NAME, SITE_URL } from "@/lib/seo";
 import Navbar from "@/components/navigation/Navbar";
 import ContactFooter from "@/components/portfolio/ContactFooter";
@@ -176,6 +177,12 @@ export default async function ProjectPage({
       },
     ],
   };
+
+  const relatedServices = SERVICES_DATA.filter((s) =>
+    s.relatedProjectSlugs.includes(project.slug)
+  );
+  const displayServices =
+    relatedServices.length > 0 ? relatedServices : SERVICES_DATA.slice(0, 2);
 
   return (
     <main className="min-h-screen bg-[#F7F7F3] text-[#111111]">
@@ -369,6 +376,34 @@ export default async function ProjectPage({
                 ))}
               </div>
             )}
+
+            {/* RELATED SERVICES & CTA */}
+            <div className="pt-8 border-t border-[#E5E5E0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="font-mono-meta text-xs text-[#707070] uppercase block mb-2">
+                  RELEVANT SERVICES
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {displayServices.map((srv) => (
+                    <Link
+                      key={srv.slug}
+                      href={`/services/${srv.slug}`}
+                      className="px-3.5 py-1.5 rounded-full bg-white border border-[#E5E5E0] hover:border-[#111111] font-mono-meta text-xs font-bold text-[#111111] transition-colors"
+                    >
+                      {srv.title} →
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <Link
+                href="#contact"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FFB800] text-[#111111] hover:bg-[#111111] hover:text-[#FFB800] font-display font-bold text-xs uppercase transition-colors self-start sm:self-center shrink-0"
+              >
+                <span>START A SIMILAR PROJECT</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
 
             {/* RELATED PROJECTS */}
             {relatedProjects.length > 0 && (
