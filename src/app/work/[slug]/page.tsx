@@ -30,10 +30,12 @@ export async function generateMetadata({
   const { slug } = resolvedParams;
 
   let project: ProjectItem | undefined;
+  let categoryId = "";
   PORTFOLIO_CATEGORIES.forEach((cat) => {
     cat.projects.forEach((p) => {
       if (p.slug === slug || p.id === slug) {
         project = p;
+        categoryId = cat.id;
       }
     });
   });
@@ -48,6 +50,10 @@ export async function generateMetadata({
     };
   }
 
+  const indexableCategories = new Set(["tedx-ace-2026", "filimy-posters", "web-showcase"]);
+  const extraIndexableSlugs = new Set(["tedx-ace-college", "swapna-catering-menu", "vidhara-social-campaign"]);
+  const isIndexable = indexableCategories.has(categoryId) || extraIndexableSlugs.has(project.slug);
+
   const canonicalUrl = `${SITE_URL}/work/${project.slug}`;
 
   return {
@@ -57,7 +63,7 @@ export async function generateMetadata({
       canonical: canonicalUrl,
     },
     robots: {
-      index: true,
+      index: isIndexable,
       follow: true,
     },
     openGraph: {
