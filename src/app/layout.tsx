@@ -113,8 +113,9 @@ const jsonLd = {
         addressCountry: "IN",
       },
       sameAs: [
-        "https://www.linkedin.com/in/jeripothulaabhishek",
-        "https://www.behance.net/gallery/255509065/TEDx-ACE-Engineering-College-2026-Event-Branding",
+        "https://linkedin.com/in/abhishek-goud-0b6011281",
+        "https://www.behance.net/jeripotabhishe",
+        "https://www.instagram.com/abhixdesigns_25/",
         "https://github.com/jeripothulaabhishek",
       ],
       knowsAbout: [

@@ -114,7 +114,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-lg md:text-xl text-[#707070] font-normal leading-relaxed max-w-xl mb-10"
             >
-              <span className="font-bold text-[#111111]">Visual designer × UI/UX designer × frontend developer.</span> Building brand identities, intuitive interfaces, responsive websites, and digital experiences people remember.
+              <span className="font-bold text-[#111111]">Graphic &amp; visual designer in Hyderabad, India × creative frontend developer.</span> Crafting brand identities, social media creatives, advertising campaigns, and responsive digital experiences for brands worldwide.
             </motion.p>
 
             {/* ACTION BUTTONS & 3-PATH ORIENTATION NAV */}

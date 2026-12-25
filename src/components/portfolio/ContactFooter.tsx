@@ -344,6 +344,42 @@ export default function ContactFooter() {
 
         </div>
 
+        {/* CRAWLABLE PORTFOLIO CASE STUDY DIRECTORY */}
+        <nav
+          aria-label="Portfolio Case Studies"
+          className="pt-8 pb-8 border-t border-[#E5E5E0] flex flex-wrap items-center gap-x-4 gap-y-2"
+        >
+          <span className="font-mono-meta text-[10px] font-bold text-[#111111] uppercase tracking-widest mr-2">
+            CASE STUDIES:
+          </span>
+          {[
+            { label: "TEDx ACE 2026 Identity", href: "/work/tedx-ace-2026-visual-identity" },
+            { label: "Speaker Posters", href: "/work/tedx-ace-2026-speaker-posters" },
+            { label: "Stage Graphics", href: "/work/tedx-ace-2026-stage-backdrop" },
+            { label: "Badges & Passes", href: "/work/tedx-ace-2026-badge-pass-suite" },
+            { label: "Social Promo Suite", href: "/work/tedx-ace-2026-social-campaign" },
+            { label: "Delegate Handbook", href: "/work/tedx-ace-2026-merch-guidebook" },
+            { label: "Media Archive", href: "/work/tedx-ace-2026-digital-archive" },
+            { label: "Prime Estates Web", href: "/work/mgr-constructions-prime-estates" },
+            { label: "This Is It Café Web", href: "/work/this-is-it-cafe-website" },
+            { label: "Keesari Hospital Web", href: "/work/keesari-hospital-website" },
+            { label: "Aavesham Poster", href: "/work/aavesham-fan-art-poster" },
+            { label: "Kalki 2898 AD", href: "/work/kalki-2898-ad-poster-edition-1" },
+            { label: "Kalki Character", href: "/work/kalki-2898-ad-character-poster" },
+            { label: "Retro Film Art", href: "/work/retro-cinema-poster-artwork" },
+            { label: "F1 Speed Poster", href: "/work/f1-movie-fan-poster" },
+            { label: "1 Nenokkadine", href: "/work/1-nenokkadine-tribute-poster" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="font-mono-meta text-[11px] text-[#707070] hover:text-[#111111] transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
         {/* MINIMAL FOOTER STRIP */}
         <div className="pt-12 border-t border-[#E5E5E0] flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">

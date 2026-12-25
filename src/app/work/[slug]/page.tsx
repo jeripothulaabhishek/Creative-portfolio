@@ -114,9 +114,12 @@ export default async function ProjectPage({
 
   const project = targetProject;
 
-  // Find next project
+  // Find next project & related projects in the same category
   const currentIndex = allProjectsList.findIndex((p) => p.slug === slug || p.id === slug);
   const nextProject = allProjectsList[(currentIndex + 1) % allProjectsList.length];
+  const relatedProjects = allProjectsList
+    .filter((p) => p.category === project.category && p.slug !== project.slug)
+    .slice(0, 3);
 
   // Collect all unique showcase images
   const allShowcaseImages = [
@@ -364,6 +367,31 @@ export default async function ProjectPage({
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {/* RELATED PROJECTS */}
+            {relatedProjects.length > 0 && (
+              <div className="pt-8 border-t border-[#E5E5E0]">
+                <span className="font-mono-meta text-xs text-[#707070] uppercase block mb-4">
+                  MORE IN {project.category}
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {relatedProjects.map((rel) => (
+                    <Link
+                      key={rel.slug}
+                      href={`/work/${rel.slug}`}
+                      className="group bg-white border border-[#E5E5E0] hover:border-[#111111] rounded-2xl p-4 shadow-xs transition-all flex flex-col justify-between"
+                    >
+                      <span className="font-mono-meta text-[10px] text-[#FFB800] font-bold uppercase mb-1">
+                        {rel.year}
+                      </span>
+                      <span className="font-display text-sm font-bold text-[#111111] group-hover:text-[#FFB800] transition-colors line-clamp-2">
+                        {rel.title}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               </div>
             )}
 

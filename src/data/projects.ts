@@ -883,6 +883,13 @@ export const PORTFOLIO_CATEGORIES: ProjectCategory[] = [
         tags: ["Aavesham", "Movie Poster", "Fan Art", "Indian Cinema"],
         gradient: "linear-gradient(135deg, #e50914, #ffb800)",
         featured: true,
+        content: {
+          overview: "Custom cinema key visual and fan art poster celebrating the energetic tone and character personality of Aavesham.",
+          challenge: "Capturing chaotic, high-energy street cinema character attitude within a clean, print-ready poster hierarchy.",
+          solution: "Paired bold display title lettering with warm retro rim lighting, dramatic character framing, and high-contrast color grading.",
+          keyTakeaway: "Expressive typography and disciplined color contrast turn fan art into collectible print-grade key visuals.",
+          gallery: ["/filimy-designs/AAVESHAM C.jpg"]
+        }
       },
       {
         id: "filmy-2",
@@ -899,6 +906,13 @@ export const PORTFOLIO_CATEGORIES: ProjectCategory[] = [
         tags: ["Kalki 2898 AD", "Sci-Fi Poster", "Fan Art", "Movie Key Visual"],
         gradient: "linear-gradient(135deg, #e50914, #ffb800)",
         featured: true,
+        content: {
+          overview: "Futuristic sci-fi key visual artwork created for Kalki 2898 AD, exploring dystopian scale and atmospheric lighting.",
+          challenge: "Balancing expansive sci-fi worldbuilding details with instant title legibility at both mobile and poster scales.",
+          solution: "Layered matte compositing with warm atmospheric haze, stark silhouette contrast, and sharp metallic title typography.",
+          keyTakeaway: "Strong silhouette separation preserves visual impact across both social feeds and large-format prints.",
+          gallery: ["/filimy-designs/kalki1.jpg", "/filimy-designs/kalki2.jpg"]
+        }
       },
       {
         id: "filmy-3",
@@ -915,6 +929,13 @@ export const PORTFOLIO_CATEGORIES: ProjectCategory[] = [
         tags: ["Kalki 2898 AD", "Character Poster", "Fan Art"],
         gradient: "linear-gradient(135deg, #e50914, #ffb800)",
         featured: true,
+        content: {
+          overview: "Character-focused poster edition for Kalki 2898 AD emphasizing dramatic rim lighting and cinematic framing.",
+          challenge: "Maintaining tonal continuity with the primary key visual while spotlighting an individual character narrative.",
+          solution: "Applied high-contrast shadow grading, warm amber highlights, and minimal typographic anchoring.",
+          keyTakeaway: "Consistent lighting language unifies multi-poster cinema campaigns.",
+          gallery: ["/filimy-designs/kalki2.jpg", "/filimy-designs/kalki1.jpg"]
+        }
       },
       {
         id: "filmy-5",
@@ -930,6 +951,13 @@ export const PORTFOLIO_CATEGORIES: ProjectCategory[] = [
         deliverables: ["Retro Poster", "Vintage Artwork"],
         tags: ["Retro Poster", "Vintage Cinema", "Illustration"],
         gradient: "linear-gradient(135deg, #e50914, #ffb800)",
+        content: {
+          overview: "Vintage 70s-inspired cinema poster study exploring tactile paper grain, warm palettes, and classic title composition.",
+          challenge: "Achieving authentic analog print warmth in a crisp digital raster workflow without losing typographic sharpness.",
+          solution: "Combined custom distressed texture overlays, golden-hour color grading, and hand-crafted display lettering.",
+          keyTakeaway: "Tactile print textures give digital posters timeless editorial character.",
+          gallery: ["/filimy-designs/Retro poster.jpg"]
+        }
       },
       {
         id: "filmy-9",
@@ -946,6 +974,13 @@ export const PORTFOLIO_CATEGORIES: ProjectCategory[] = [
         tags: ["F1", "Movie Poster", "Racing Art", "Key Visual"],
         gradient: "linear-gradient(135deg, #e50914, #ffb800)",
         featured: true,
+        content: {
+          overview: "High-speed motorsport cinema key visual series inspired by Formula 1 racing drama and precision engineering.",
+          challenge: "Conveying velocity, aerodynamic tension, and broadcast-grade typography inside a static vertical poster frame.",
+          solution: "Engineered directional motion blur, metallic crimson-and-obsidian contrast, and sharp telemetry-inspired type accents.",
+          keyTakeaway: "Directional composition and telemetry typography communicate speed without motion.",
+          gallery: ["/filimy-designs/f1-poster.png", "/filimy-designs/f1-poster-2.png"]
+        }
       },
       {
         id: "filmy-10",
@@ -962,6 +997,13 @@ export const PORTFOLIO_CATEGORIES: ProjectCategory[] = [
         tags: ["1 Nenokkadine", "Psychological Thriller", "Fan Art", "Cult Cinema"],
         gradient: "linear-gradient(135deg, #e50914, #ffb800)",
         featured: true,
+        content: {
+          overview: "Minimalist psychological thriller tribute poster for 1 Nenokkadine, focusing on fractured memory and stark contrast.",
+          challenge: "Translating complex psychological tension into an immediately readable, iconic poster silhouette.",
+          solution: "Used a monochrome-and-crimson palette, distressed film textures, and bold editorial title framing.",
+          keyTakeaway: "Restraint in color amplifies emotional tension in thriller key visuals.",
+          gallery: ["/filimy-designs/1-nenokkadine.jpg"]
+        }
       }
     ]
   },
