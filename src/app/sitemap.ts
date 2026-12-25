@@ -1,29 +1,30 @@
 import { MetadataRoute } from "next";
 import { PORTFOLIO_CATEGORIES } from "@/data/projects";
+import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://abhishekportfolio.com";
-
-  // Collect all project detail URLs statically
+  const lastModified = new Date("2026-12-25T00:00:00.000Z");
+  const seenSlugs = new Set<string>();
   const projectUrls: MetadataRoute.Sitemap = [];
 
-  PORTFOLIO_CATEGORIES.forEach((category) => {
-    category.projects.forEach((project) => {
-      if (project.slug) {
+  for (const category of PORTFOLIO_CATEGORIES) {
+    for (const project of category.projects) {
+      if (project.slug && !seenSlugs.has(project.slug)) {
+        seenSlugs.add(project.slug);
         projectUrls.push({
-          url: `${baseUrl}/work/${project.slug}`,
-          lastModified: new Date(),
+          url: `${SITE_URL}/work/${project.slug}`,
+          lastModified,
           changeFrequency: "monthly",
-          priority: 0.8,
+          priority: project.featured ? 0.9 : 0.8,
         });
       }
-    });
-  });
+    }
+  }
 
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: `${SITE_URL}/`,
+      lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
     },

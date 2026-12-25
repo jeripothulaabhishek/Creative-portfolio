@@ -1,7 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Home, Sparkles } from "lucide-react";
 import Navbar from "@/components/navigation/Navbar";
 import ContactFooter from "@/components/portfolio/ContactFooter";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description: "The requested portfolio page could not be found.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function NotFound() {
   return (

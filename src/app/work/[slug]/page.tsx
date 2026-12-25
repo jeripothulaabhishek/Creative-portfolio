@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Folder } from "lucide-react";
 import { PORTFOLIO_CATEGORIES, ProjectItem } from "@/data/projects";
+import { PERSON_NAME, SITE_NAME, SITE_URL } from "@/lib/seo";
 import Navbar from "@/components/navigation/Navbar";
 import ContactFooter from "@/components/portfolio/ContactFooter";
 import ProjectShowcaseCarousel from "@/components/portfolio/ProjectShowcaseCarousel";
@@ -40,11 +41,14 @@ export async function generateMetadata({
   if (!project) {
     return {
       title: "Project Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
-  const baseUrl = "https://abhishekportfolio.com";
-  const canonicalUrl = `${baseUrl}/work/${project.slug}`;
+  const canonicalUrl = `${SITE_URL}/work/${project.slug}`;
 
   return {
     title: `${project.title} — ${project.category}`,
@@ -52,11 +56,15 @@ export async function generateMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
+    robots: {
+      index: true,
+      follow: true,
+    },
     openGraph: {
       title: `${project.title} — ${project.category}`,
       description: project.subtitle || project.description,
       url: canonicalUrl,
-      siteName: "Abhishek Portfolio",
+      siteName: SITE_NAME,
       images: [
         {
           url: project.image,
@@ -110,27 +118,52 @@ export default async function ProjectPage({
     ...(project.content?.gallery || []),
   ].filter((url, idx, self) => Boolean(url) && self.indexOf(url) === idx);
 
-  const breadcrumbJsonLd = {
+  const projectUrl = `${SITE_URL}/work/${project.slug}`;
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://abhishekportfolio.com",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${SITE_URL}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Work",
+            item: `${SITE_URL}/#work`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: project.title,
+            item: projectUrl,
+          },
+        ],
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Work",
-        "item": "https://abhishekportfolio.com/#work",
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": project.title,
-        "item": `https://abhishekportfolio.com/work/${project.slug}`,
+        "@type": "CreativeWork",
+        "@id": `${projectUrl}#creativework`,
+        name: project.title,
+        headline: project.subtitle || project.title,
+        description: project.content?.overview || project.description,
+        url: projectUrl,
+        dateCreated: project.year,
+        keywords: project.tags.join(", "),
+        creator: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: PERSON_NAME,
+        },
+        image: allShowcaseImages.map((imgUrl, idx) => ({
+          "@type": "ImageObject",
+          url: imgUrl.startsWith("http") ? imgUrl : `${SITE_URL}${imgUrl}`,
+          name: `${project.title} — Visual ${idx + 1}`,
+        })),
       },
     ],
   };
@@ -139,7 +172,7 @@ export default async function ProjectPage({
     <main className="min-h-screen bg-[#F7F7F3] text-[#111111]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Navbar />
 
@@ -314,7 +347,8 @@ export default async function ProjectPage({
                         src={imgUrl}
                         alt={`${project.title} gallery asset ${i + 1}`}
                         fill
-                        quality={98}
+                        sizes="(max-width: 768px) 100vw, 900px"
+                        quality={90}
                         className={`${
                           imgUrl.includes("logo") || imgUrl.includes("ad-design")
                             ? "object-contain p-4 sm:p-10 filter drop-shadow-2xl max-h-[92%]"

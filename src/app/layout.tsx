@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/ui/CustomCursor";
+import { PERSON_NAME, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,30 +22,31 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const baseUrl = "https://abhishekportfolio.com";
+const baseUrl = SITE_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "ABHISHEK — Visual Creative · Graphic Designer · UI/UX Architect",
-    template: "%s | ABHISHEK Visual Creative",
+    default: "Abhishek Goud | Graphic Designer & Visual Designer Portfolio",
+    template: "%s | Abhishek Goud — Graphic Designer Portfolio",
   },
   description:
-    "Personal portfolio and digital experience studio of Abhishek. Specializing in brand identity systems, UI/UX design architecture, 3D art direction, high-converting social campaigns & Next.js creative development.",
+    "Explore the creative portfolio of Abhishek Goud, a freelance graphic and visual designer in Hyderabad specializing in branding, social media creatives, advertising campaigns, and digital design.",
   keywords: [
-    "Abhishek Visual Creative",
-    "Abhishek Graphic Designer",
-    "Abhishek Portfolio",
-    "Brand Identity Designer",
-    "3D Art Director",
-    "TEDx Design Lead",
-    "UI UX Architect Hyderabad",
-    "Creative Technologist",
-    "Next.js Frontend Developer",
+    "Graphic Designer Portfolio",
+    "Freelance Graphic Designer in Hyderabad",
+    "Visual Designer Portfolio",
+    "Social Media Graphic Designer",
+    "Branding and Identity Designer",
+    "Creative Designer India",
+    "Advertising Creative Designer",
+    "Graphic Designer for Brands",
+    "Portfolio of Graphic Design Projects",
+    "Abhishek Goud",
   ],
-  authors: [{ name: "Abhishek Jeripothula" }],
-  creator: "Abhishek Jeripothula",
-  publisher: "Abhishek Jeripothula",
+  authors: [{ name: PERSON_NAME }],
+  creator: PERSON_NAME,
+  publisher: PERSON_NAME,
   alternates: {
     canonical: "/",
   },
@@ -58,27 +60,27 @@ export const metadata: Metadata = {
     apple: [{ url: "/my-image.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "ABHISHEK — Visual Creative, Graphic Designer & Creative Technologist",
+    title: "Abhishek Goud | Graphic Designer & Visual Designer Portfolio",
     description:
-      "I turn ideas into experiences. Art-directed portfolio showcasing brand architecture, UI/UX interfaces, 3D visual archives, and production web applications.",
+      "Explore the creative portfolio of Abhishek Goud, a graphic and visual designer specializing in branding, social media creatives, advertising campaigns, and digital design.",
     url: baseUrl,
-    siteName: "Abhishek Portfolio",
+    siteName: SITE_NAME,
     images: [
       {
         url: "/tedx-ace-2026/tedx-1.png",
         width: 1200,
         height: 630,
-        alt: "Abhishek Visual Creative Portfolio Showcase",
+        alt: "Abhishek Goud — Graphic Designer & Visual Designer Portfolio",
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ABHISHEK — Visual Creative & UI/UX Architect",
+    title: "Abhishek Goud | Graphic Designer & Visual Designer Portfolio",
     description:
-      "I turn ideas into experiences. Art-directed portfolio showcasing brand identity systems, UI/UX architecture & Next.js applications.",
+      "Graphic and visual designer portfolio showcasing brand identity systems, social media creatives, advertising campaigns, and UI/UX design.",
     images: ["/tedx-ace-2026/tedx-1.png"],
   },
   robots: {
@@ -100,30 +102,45 @@ const jsonLd = {
     {
       "@type": "Person",
       "@id": `${baseUrl}/#person`,
-      "name": "Abhishek Jeripothula",
-      "jobTitle": "Visual Creative, Graphic Designer & Creative Technologist",
-      "url": baseUrl,
-      "sameAs": [
+      name: PERSON_NAME,
+      alternateName: "Abhishek Jeripothula",
+      jobTitle: "Graphic Designer & Visual Designer",
+      url: baseUrl,
+      image: `${baseUrl}/my-image.png`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Hyderabad",
+        addressCountry: "IN",
+      },
+      sameAs: [
         "https://www.linkedin.com/in/jeripothulaabhishek",
         "https://www.behance.net/gallery/255509065/TEDx-ACE-Engineering-College-2026-Event-Branding",
         "https://github.com/jeripothulaabhishek",
       ],
-      "knowsAbout": [
-        "Brand Identity Architecture",
-        "UI/UX Design",
+      knowsAbout: [
         "Graphic Design",
+        "Visual Design",
+        "Brand Identity Design",
+        "Social Media Graphic Design",
+        "Advertising Creative Design",
+        "UI/UX Design",
         "Next.js",
-        "React 19",
-        "Three.js",
-        "Motion Graphics",
       ],
     },
     {
       "@type": "WebSite",
       "@id": `${baseUrl}/#website`,
-      "url": baseUrl,
-      "name": "Abhishek — Visual Creative Portfolio",
-      "publisher": { "@id": `${baseUrl}/#person` },
+      url: baseUrl,
+      name: SITE_NAME,
+      publisher: { "@id": `${baseUrl}/#person` },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${baseUrl}/#profilepage`,
+      url: baseUrl,
+      name: "Abhishek Goud | Graphic Designer & Visual Designer Portfolio",
+      isPartOf: { "@id": `${baseUrl}/#website` },
+      mainEntity: { "@id": `${baseUrl}/#person` },
     },
   ],
 };

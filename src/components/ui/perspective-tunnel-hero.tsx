@@ -388,14 +388,14 @@ export default function PerspectiveTunnelHero({
         <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#FFB800] border border-[#111111]/15 shadow-sm font-mono-meta text-[11px] font-bold uppercase tracking-[0.25em] text-[#111111] mb-5">
           ISSUE 01 // DESIGN ARCHIVE
         </div>
-        <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight leading-[0.9] uppercase text-[#111111]">
+        <h2 className="font-display text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight leading-[0.9] uppercase text-[#111111]">
           INTO THE
           <br />
           <span className="relative inline-block">
             STUDIO.
             <span className="absolute bottom-1 sm:bottom-2 left-0 w-full h-3 sm:h-4 bg-[#FFB800] -z-10 rounded-full" />
           </span>
-        </h1>
+        </h2>
         <p className="mt-5 max-w-[38ch] text-sm sm:text-base font-medium text-[#707070]">
           Scroll or swipe to fly through Abhishek&apos;s visual archive and enter the portfolio.
         </p>
