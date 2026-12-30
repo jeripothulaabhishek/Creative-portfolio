@@ -111,10 +111,11 @@ export const SELECTED_FOLDERS: SelectedFolderProject[] = [
     tagline: "Cultural storytelling meets contemporary social-first typography.",
     category: "Social Media Campaign",
     year: "2026",
-    coverImage: "/projects/vidhara/creative-01.webp",
+    coverImage: "/projects/vidhara/new-year-2027.jpg",
     accentColor: "#111111",
     badgeStyle: "bg-[#111111] text-[#FFB800]",
     items: [
+      { id: "vd-2027", title: "Vidhara — Happy New Year 2027", category: "Campaign", aspectRatio: 4 / 5, src: "/projects/vidhara/new-year-2027.jpg", caption: "3D character-led New Year 2027 agency campaign creative." },
       { id: "vd-1", title: "Vidhara Hero Launch", category: "Campaign", aspectRatio: 4 / 5, src: "/projects/vidhara/creative-01.webp", caption: "Bold typography and high-impact campaign announcement." },
       { id: "vd-2", title: "Vidhara Brand Narrative", category: "Brand", aspectRatio: 4 / 5, src: "/projects/vidhara/creative-02.webp", caption: "Editorial layout highlighting brand texture and story." },
       { id: "vd-3", title: "Vidhara Cultural Motif", category: "Cultural", aspectRatio: 4 / 5, src: "/projects/vidhara/creative-03.webp", caption: "Blending traditional motifs with modern digital design." },

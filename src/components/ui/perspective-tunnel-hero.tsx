@@ -17,7 +17,25 @@ export interface TunnelImageItem {
   title: string;
   tag: string;
   accent: string;
+  highlighted?: boolean;
 }
+
+const MANDATORY_HIGHLIGHTS: TunnelImageItem[] = [
+  {
+    src: "/projects/vidhara/new-year-2027.jpg",
+    title: "Vidhara 2027",
+    tag: "HIGHLIGHT",
+    accent: "bg-[#FFB800] text-[#111111]",
+    highlighted: true,
+  },
+  {
+    src: "/projects/pavansaigoldsheetjewellers/7.jpg",
+    title: "Pavan Sai Gold",
+    tag: "HIGHLIGHT",
+    accent: "bg-[#FFB800] text-[#111111]",
+    highlighted: true,
+  },
+];
 
 const IMAGE_POOL: TunnelImageItem[] = [
   // TEDx ACE 2026
@@ -36,7 +54,6 @@ const IMAGE_POOL: TunnelImageItem[] = [
   { src: "/projects/FIshers Vault/1.jpg", title: "Fishers Vault", tag: "SOCIAL AD", accent: "bg-[#19C8D8] text-[#111111]" },
   { src: "/projects/FIshers Vault/2.jpg", title: "Fishers Campaign", tag: "SOCIAL AD", accent: "bg-[#FFB800] text-[#111111]" },
   { src: "/projects/FIshers Vault/6.jpg", title: "Fishers Story", tag: "BRANDING", accent: "bg-[#FF6B35] text-white" },
-  { src: "/projects/pavansaigoldsheetjewellers/7.jpg", title: "Pavan Sai Gold", tag: "LUXURY", accent: "bg-[#FFB800] text-[#111111]" },
   { src: "/projects/pavansaigoldsheetjewellers/5.jpg", title: "Heritage Gold", tag: "JEWELLERY", accent: "bg-[#FF6B35] text-white" },
   { src: "/projects/pavansaigoldsheetjewellers/8.jpg", title: "Bridal Edit", tag: "SOCIAL", accent: "bg-[#19C8D8] text-[#111111]" },
   { src: "/projects/Brillirant brains/medical1.jpg", title: "Healthcare Ad", tag: "AGENCY", accent: "bg-[#19C8D8] text-[#111111]" },
@@ -49,15 +66,22 @@ const IMAGE_POOL: TunnelImageItem[] = [
   { src: "/projects/Carousels/1/23.jpg", title: "Social Carousel", tag: "CAROUSEL", accent: "bg-[#19C8D8] text-[#111111]" },
 ];
 
-const INITIAL_IMAGES = IMAGE_POOL.slice(0, 9);
+const INITIAL_IMAGES = [...MANDATORY_HIGHLIGHTS, ...IMAGE_POOL.slice(0, 7)];
 
-function shufflePool(pool: TunnelImageItem[], count = 9): TunnelImageItem[] {
-  const copy = [...pool];
+function buildShuffledIntroImages(): TunnelImageItem[] {
+  const copy = [...IMAGE_POOL];
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  return copy.slice(0, count);
+  const picked = copy.slice(0, 7);
+  // Always keep both mandatory highlights in prominent early/mid slots
+  return [
+    MANDATORY_HIGHLIGHTS[0],
+    picked[0],
+    MANDATORY_HIGHLIGHTS[1],
+    ...picked.slice(1),
+  ];
 }
 
 interface TunnelCardData {
@@ -175,7 +199,13 @@ function TunnelCard({
       className="pointer-events-auto absolute left-1/2 top-1/2 aspect-[4/5] will-change-transform select-none cursor-pointer"
     >
       {/* Clean rounded editorial portfolio card */}
-      <div className="group relative h-full w-full overflow-hidden rounded-3xl bg-white border border-[#111111]/20 shadow-[0_20px_50px_rgba(17,17,17,0.18)] ring-1 ring-black/5 transition-all duration-300 hover:ring-2 hover:ring-[#FFB800] hover:-translate-y-1">
+      <div
+        className={`group relative h-full w-full overflow-hidden rounded-3xl bg-white transition-all duration-300 hover:ring-2 hover:ring-[#FFB800] hover:-translate-y-1 ${
+          card.item.highlighted
+            ? "border-2 border-[#FFB800] ring-2 ring-[#FFB800]/50 shadow-[0_24px_60px_rgba(255,184,0,0.3)]"
+            : "border border-[#111111]/20 shadow-[0_20px_50px_rgba(17,17,17,0.18)] ring-1 ring-black/5"
+        }`}
+      >
         <Image
           src={card.item.src}
           alt={card.item.title}
@@ -229,7 +259,7 @@ export default function PerspectiveTunnelHero({
 
   useEffect(() => {
     if (!images) {
-      setActiveImages(shufflePool(IMAGE_POOL, 9));
+      setActiveImages(buildShuffledIntroImages());
     }
   }, [images]);
 
