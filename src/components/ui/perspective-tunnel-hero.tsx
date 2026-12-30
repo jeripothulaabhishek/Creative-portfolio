@@ -24,16 +24,14 @@ const MANDATORY_HIGHLIGHTS: TunnelImageItem[] = [
   {
     src: "/projects/vidhara/new-year-2027.jpg",
     title: "Vidhara 2027",
-    tag: "HIGHLIGHT",
-    accent: "bg-[#FFB800] text-[#111111]",
-    highlighted: true,
+    tag: "CAMPAIGN",
+    accent: "bg-[#19C8D8] text-[#111111]",
   },
   {
     src: "/projects/pavansaigoldsheetjewellers/7.jpg",
     title: "Pavan Sai Gold",
-    tag: "HIGHLIGHT",
+    tag: "LUXURY",
     accent: "bg-[#FFB800] text-[#111111]",
-    highlighted: true,
   },
 ];
 
@@ -198,14 +196,8 @@ function TunnelCard({
       }}
       className="pointer-events-auto absolute left-1/2 top-1/2 aspect-[4/5] will-change-transform select-none cursor-pointer"
     >
-      {/* Clean rounded editorial portfolio card */}
-      <div
-        className={`group relative h-full w-full overflow-hidden rounded-3xl bg-white transition-all duration-300 hover:ring-2 hover:ring-[#FFB800] hover:-translate-y-1 ${
-          card.item.highlighted
-            ? "border-2 border-[#FFB800] ring-2 ring-[#FFB800]/50 shadow-[0_24px_60px_rgba(255,184,0,0.3)]"
-            : "border border-[#111111]/20 shadow-[0_20px_50px_rgba(17,17,17,0.18)] ring-1 ring-black/5"
-        }`}
-      >
+      {/* Crisp subtly-rounded editorial portfolio card */}
+      <div className="group relative h-full w-full overflow-hidden rounded-xl bg-white border border-[#111111]/20 shadow-[0_20px_50px_rgba(17,17,17,0.18)] ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1">
         <Image
           src={card.item.src}
           alt={card.item.title}

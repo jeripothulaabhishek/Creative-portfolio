@@ -146,7 +146,7 @@ export default function SelectedWork() {
                   setActiveFolder(TEDX_FOLDER);
                 }
               }}
-              className="lg:col-span-12 group relative bg-white border border-[#E5E5E0] hover:border-[#111111] rounded-3xl overflow-hidden shadow-card hover:shadow-lift transition-all duration-300 cursor-pointer"
+              className="lg:col-span-12 group relative bg-white border border-[#E5E5E0] hover:border-[#111111] rounded-2xl overflow-hidden shadow-card hover:shadow-lift transition-all duration-300 cursor-pointer"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
                 <ParallaxImageFrame
@@ -216,7 +216,7 @@ export default function SelectedWork() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.06 * idx }}
-                className="text-left group bg-white border border-[#E5E5E0] rounded-3xl overflow-hidden shadow-card hover:shadow-lift hover:border-[#111111] transition-all duration-300 flex flex-col justify-between"
+                className="text-left group bg-white border border-[#E5E5E0] rounded-2xl overflow-hidden shadow-card hover:shadow-lift hover:border-[#111111] transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="relative w-full aspect-[3/4] bg-[#111111] overflow-hidden">
                   <ParallaxImageFrame
@@ -279,7 +279,7 @@ export default function SelectedWork() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-12 text-left group bg-white border border-[#E5E5E0] hover:border-[#111111] rounded-3xl overflow-hidden shadow-card hover:shadow-lift transition-all duration-300 grid grid-cols-1 md:grid-cols-12 items-center"
+              className="lg:col-span-12 text-left group bg-white border border-[#E5E5E0] hover:border-[#111111] rounded-2xl overflow-hidden shadow-card hover:shadow-lift transition-all duration-300 grid grid-cols-1 md:grid-cols-12 items-center"
             >
               <div className="md:col-span-4 relative h-56 md:h-64 bg-[#FAF9F5] overflow-hidden">
                 <ParallaxImageFrame
