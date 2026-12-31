@@ -88,10 +88,11 @@ export const SELECTED_FOLDERS: SelectedFolderProject[] = [
     tagline: "Multi-industry agency creatives spanning healthcare & social growth.",
     category: "Agency Creative & Ads",
     year: "2026",
-    coverImage: "/projects/Brillirant brains/medical1.jpg",
+    coverImage: "/projects/Brillirant brains/pravasi-new-year-2027.jpg",
     accentColor: "#FF6B35",
     badgeStyle: "bg-[#FF6B35] text-white",
     items: [
+      { id: "bb-pravasi-2027", title: "Pravasi Ghee Biryani — New Year 2027", category: "Hospitality", aspectRatio: 4 / 5, src: "/projects/Brillirant brains/pravasi-new-year-2027.jpg", caption: "Liquid ghee typography & festive hospitality campaign creative." },
       { id: "bb-m1", title: "Healthcare Campaign — 01", category: "Medical", aspectRatio: 1, src: "/projects/Brillirant brains/medical1.jpg", caption: "Trust-building medical awareness & clinic creative." },
       { id: "bb-m2", title: "Healthcare Campaign — 02", category: "Medical", aspectRatio: 1, src: "/projects/Brillirant brains/medical2.jpg", caption: "Clean clinical visual hierarchy for patient clarity." },
       { id: "bb-m3", title: "Healthcare Campaign — 03", category: "Medical", aspectRatio: 1, src: "/projects/Brillirant brains/medical3.jpg", caption: "Informative social post with modern medical aesthetic." },

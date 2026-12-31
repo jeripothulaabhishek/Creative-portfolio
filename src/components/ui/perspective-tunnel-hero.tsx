@@ -22,6 +22,12 @@ export interface TunnelImageItem {
 
 const MANDATORY_HIGHLIGHTS: TunnelImageItem[] = [
   {
+    src: "/projects/Brillirant brains/pravasi-new-year-2027.jpg",
+    title: "Pravasi 2027",
+    tag: "CAMPAIGN",
+    accent: "bg-[#FF6B35] text-white",
+  },
+  {
     src: "/projects/vidhara/new-year-2027.jpg",
     title: "Vidhara 2027",
     tag: "CAMPAIGN",
@@ -64,7 +70,7 @@ const IMAGE_POOL: TunnelImageItem[] = [
   { src: "/projects/Carousels/1/23.jpg", title: "Social Carousel", tag: "CAROUSEL", accent: "bg-[#19C8D8] text-[#111111]" },
 ];
 
-const INITIAL_IMAGES = [...MANDATORY_HIGHLIGHTS, ...IMAGE_POOL.slice(0, 7)];
+const INITIAL_IMAGES = [...MANDATORY_HIGHLIGHTS, ...IMAGE_POOL.slice(0, 6)];
 
 function buildShuffledIntroImages(): TunnelImageItem[] {
   const copy = [...IMAGE_POOL];
@@ -72,13 +78,15 @@ function buildShuffledIntroImages(): TunnelImageItem[] {
     const j = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  const picked = copy.slice(0, 7);
-  // Always keep both mandatory highlights in prominent early/mid slots
+  const picked = copy.slice(0, 6);
+  // Always keep all 3 mandatory highlights in prominent early/mid slots
   return [
     MANDATORY_HIGHLIGHTS[0],
     picked[0],
     MANDATORY_HIGHLIGHTS[1],
-    ...picked.slice(1),
+    picked[1],
+    MANDATORY_HIGHLIGHTS[2],
+    ...picked.slice(2),
   ];
 }
 
