@@ -309,6 +309,14 @@ export default function PerspectiveTunnelHero({
       if (e.key === "Escape" && !completedRef.current) {
         completedRef.current = true;
         onComplete();
+      } else if (e.key === "ArrowDown" || e.key === " ") {
+        e.preventDefault();
+        const next = Math.min(1, rawProgress.get() + 0.18);
+        rawProgress.set(next);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        const prev = Math.max(0, rawProgress.get() - 0.18);
+        rawProgress.set(prev);
       }
     };
     window.addEventListener("keydown", handleKeyDown);

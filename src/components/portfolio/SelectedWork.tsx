@@ -216,7 +216,7 @@ export default function SelectedWork() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.06 * idx }}
-                className="text-left group bg-white border border-[#E5E5E0] rounded-2xl overflow-hidden shadow-card hover:shadow-lift hover:border-[#111111] transition-all duration-300 flex flex-col justify-between"
+                className="text-left group bg-white border border-[#E5E5E0] rounded-2xl overflow-hidden shadow-card hover:shadow-lift hover:-translate-y-1 hover:border-[#111111] transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="relative w-full aspect-[3/4] bg-[#111111] overflow-hidden">
                   <ParallaxImageFrame
