@@ -22,6 +22,12 @@ export interface TunnelImageItem {
 
 const MANDATORY_HIGHLIGHTS: TunnelImageItem[] = [
   {
+    src: "/projects/FIshers Vault/1.jpg",
+    title: "Fishers Vault",
+    tag: "SOCIAL AD",
+    accent: "bg-[#19C8D8] text-[#111111]",
+  },
+  {
     src: "/projects/Brillirant brains/pravasi-new-year-2027.jpg",
     title: "Pravasi 2027",
     tag: "CAMPAIGN",
@@ -55,7 +61,6 @@ const IMAGE_POOL: TunnelImageItem[] = [
   { src: "/filimy-designs/1-nenokkadine.jpg", title: "1 Nenokkadine", tag: "MOVIE POSTER", accent: "bg-[#19C8D8] text-[#111111]" },
 
   // Social Media & Brand Campaigns (public/projects)
-  { src: "/projects/FIshers Vault/1.jpg", title: "Fishers Vault", tag: "SOCIAL AD", accent: "bg-[#19C8D8] text-[#111111]" },
   { src: "/projects/FIshers Vault/2.jpg", title: "Fishers Campaign", tag: "SOCIAL AD", accent: "bg-[#FFB800] text-[#111111]" },
   { src: "/projects/FIshers Vault/6.jpg", title: "Fishers Story", tag: "BRANDING", accent: "bg-[#FF6B35] text-white" },
   { src: "/projects/pavansaigoldsheetjewellers/5.jpg", title: "Heritage Gold", tag: "JEWELLERY", accent: "bg-[#FF6B35] text-white" },
@@ -70,7 +75,7 @@ const IMAGE_POOL: TunnelImageItem[] = [
   { src: "/projects/Carousels/1/23.jpg", title: "Social Carousel", tag: "CAROUSEL", accent: "bg-[#19C8D8] text-[#111111]" },
 ];
 
-const INITIAL_IMAGES = [...MANDATORY_HIGHLIGHTS, ...IMAGE_POOL.slice(0, 6)];
+const INITIAL_IMAGES = [...MANDATORY_HIGHLIGHTS, ...IMAGE_POOL.slice(0, 5)];
 
 function buildShuffledIntroImages(): TunnelImageItem[] {
   const copy = [...IMAGE_POOL];
@@ -78,15 +83,17 @@ function buildShuffledIntroImages(): TunnelImageItem[] {
     const j = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  const picked = copy.slice(0, 6);
-  // Always keep all 3 mandatory highlights in prominent early/mid slots
+  const picked = copy.slice(0, 5);
+  // Always keep all 4 mandatory highlights in prominent early/mid slots
   return [
     MANDATORY_HIGHLIGHTS[0],
     picked[0],
     MANDATORY_HIGHLIGHTS[1],
     picked[1],
     MANDATORY_HIGHLIGHTS[2],
-    ...picked.slice(2),
+    picked[2],
+    MANDATORY_HIGHLIGHTS[3],
+    ...picked.slice(3),
   ];
 }
 
